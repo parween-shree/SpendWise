@@ -22,7 +22,7 @@ function ExpenseList({ refresh }) {
   const fetchExpenses = async () => {
     try {
       const response = await fetch(
-        "http://localhost:5000/expenses"
+        `${import.meta.env.VITE_API_URL}/expenses`
       );
 
       const data = await response.json();
@@ -47,7 +47,7 @@ function ExpenseList({ refresh }) {
   const handleDelete = async (id) => {
     try {
       const response = await fetch(
-        `http://localhost:5000/expenses/${id}`,
+        `${import.meta.env.VITE_API_URL}/expenses/${id}`,
         {
           method: "DELETE"
         }
@@ -101,7 +101,7 @@ function ExpenseList({ refresh }) {
     try {
 
       const response = await fetch(
-        `http://localhost:5000/expenses/${id}`,
+        `${import.meta.env.VITE_API_URL}/expenses/${id}`,
         {
           method: "PUT",
 
